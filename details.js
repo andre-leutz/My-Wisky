@@ -1,0 +1,11 @@
+(function(){
+const dlg=document.getElementById('detailsDialog'),body=document.getElementById('detailsBody');
+function tag(t,text,cls){const e=document.createElement(t);if(cls)e.className=cls;e.textContent=text;return e}
+function section(title,text){if(!text)return;body.append(tag('h3',title));body.append(tag('p',text))}
+window.showWhiskyDetails=function(id){const c=(window.WHISKY_CATALOG||[]).find(x=>x.id===id);if(!c)return;const d=(window.WHISKY_DETAILS||{})[id]||{};body.replaceChildren();body.append(tag('div','FICHA DO WHISKY','detail-kicker'));body.append(tag('h2',c.name));const img=tag('img');img.src='images/'+id+'.webp';img.alt='Ilustração de '+c.name;img.className='detail-image';body.append(img);
+body.append(tag('h3','Identificação'));const facts=[['Destilaria',c.distillery],['Origem',[c.country,c.region].filter(Boolean).join(' / ')],['Categoria',c.category],['Idade',d.age],['Teor alcoólico',d.abv],['Maturação',d.casks],['Cor',d.color]];const dl=document.createElement('dl');for(const [k,v] of facts){if(!v)continue;dl.append(tag('dt',k),tag('dd',v))}body.append(dl);
+section('Conheça o whisky',d.story||c.description);section('Aroma',d.nose);section('Paladar',d.palate);section('Finalização',d.finish);if(!d.nose)section('Perfil sensorial informado no catálogo',c.profile);if(d.curiosities?.length){body.append(tag('h3','Curiosidades'));const ul=document.createElement('ul');d.curiosities.forEach(x=>ul.append(tag('li',x)));body.append(ul)}else section('Contexto e curiosidades',c.historical_note);
+if(d.source){const a=tag('a','Fonte oficial do fabricante');a.href=d.source;a.target='_blank';a.rel='noopener noreferrer';body.append(a)}else body.append(tag('p','Conteúdo editorial do catálogo original; ficha técnica ampliada ainda não verificada.','disclaimer'));
+body.append(tag('h3','Minha experiência'));const x=items.find(x=>x.catalogId===id);if(x){body.append(tag('p','Status: '+(x.status==='done'?'Degustado':'A degustar')+' · Avaliação: '+x.rating+'/5 · Favorito: '+(x.favorite?'Sim':'Não')));if(x.notes)body.append(tag('p','Minhas observações: '+x.notes));const edit=tag('button','Editar minha degustação');edit.type='button';edit.addEventListener('click',()=>{dlg.close();openEditor(x.id)});body.append(edit)}dlg.showModal()};
+document.getElementById('detailsClose').addEventListener('click',()=>dlg.close());
+})();
