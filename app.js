@@ -23,8 +23,25 @@ function drawRating(){const r=$('rating');r.replaceChildren();for(let i=1;i<=5;i
 function openEditor(id=null){editing=id;const x=items.find(a=>a.id===id);const f=$('form');f.reset();f.elements.name.value=x?.name||'';f.elements.brand.value=x?.brand||'';f.elements.region.value=x?.region||'';f.elements.status.value=x?.status||(tab==='fav'?'todo':tab);f.elements.favorite.checked=!!x?.favorite;f.elements.notes.value=x?.notes||'';rating=x?.rating||0;drawRating();$('dialogTitle').textContent=x?'Editar whisky':'Adicionar whisky';$('editor').showModal()}
 $('form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const name=f.elements.name.value.trim();if(!editing||!items.some(a=>a.id===editing)||!name)return;const x={id:editing||uid(),catalogId:items.find(a=>a.id===editing)?.catalogId,name,brand:f.elements.brand.value.trim(),region:f.elements.region.value.trim(),status:f.elements.status.value,rating,favorite:f.elements.favorite.checked,notes:f.elements.notes.value.trim()};items=items.map(a=>a.id===editing?x:a);tab=x.status;save();$('editor').close();render()});
 
-$('closeBtn').addEventListener('click',()=>$('editor').close());$('tabTodo').addEventListener('click',()=>{tab='todo';render()});$('tabDone').addEventListener('click',()=>{tab='done';render()});$('tabFav').addEventListener('click',()=>{tab='fav';render()});$('search').addEventListener('input',render);
+$('closeBtn').addEventListener('click',()=>$('editor').close());$('tabTodo').addEventListener('click',()=>goList('todo'));$('tabDone').addEventListener('click',()=>goList('done'));$('tabFav').addEventListener('click',()=>goList('fav'));$('search').addEventListener('input',render);
 $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='meus-whiskies.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('importInput').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(valid))throw Error('Formato inválido');if(!confirm('Substituir todos os registros atuais pelos dados importados?'))return;items=data.map(normalize);save();render()}catch{alert('Arquivo inválido. Importe um JSON exportado pelo aplicativo.')}finally{e.target.value=''}});render();
 
 if(!localStorage.getItem(KEY))save();
+
+// Navegação estilo aplicativo: capa fixa e listas com rolagem independente.
+const routes={todo:'a-degustar',done:'degustados',fav:'favoritos'};
+function showRoute(){
+ const slug=location.hash.replace(/^#/, '');
+ const target=Object.keys(routes).find(k=>routes[k]===slug);
+ const listing=Boolean(target);
+ document.getElementById('homeView').hidden=listing;
+ document.getElementById('listView').hidden=!listing;
+ document.body.classList.toggle('show-list',listing);
+ if(listing){tab=target;render();document.getElementById('listView').scrollTop=0;}
+}
+function goList(which){location.hash=routes[which];showRoute();}
+document.getElementById('backHome').addEventListener('click',()=>{history.pushState(null,'',location.pathname+location.search);showRoute()});
+window.addEventListener('hashchange',showRoute);
+window.addEventListener('popstate',showRoute);
+showRoute();
