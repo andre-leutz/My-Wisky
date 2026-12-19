@@ -1,0 +1,17 @@
+/* 101 Whiskies: brinde responsivo, sem cortes */
+.home-view header{position:relative;min-height:0}
+.home-view .toast-art{
+  position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;
+  transform:none!important;display:block!important;
+  width:min(100%,370px)!important;height:clamp(105px,24dvh,205px)!important;
+  margin:0 auto 8px!important;
+  background-image:url('./brinde-whisky.png');background-position:center;background-repeat:no-repeat;
+  background-size:contain;filter:none!important;flex-shrink:1;
+}
+.home-view .toast-art .glass{display:none!important}
+/* A imagem não pode ser cortada pelo cabeçalho */
+.home-view header{padding-top:clamp(15px,3dvh,28px)!important;padding-right:clamp(16px,4vw,35px)!important;padding-left:clamp(16px,4vw,35px)!important;}
+@media(max-height:670px){.home-view .toast-art{height:clamp(80px,19dvh,125px)!important;margin-bottom:0!important}.home-view header{padding-bottom:12px!important}}
+/* Ficha detalhada sempre começa pelo título e imagem */
+#detailsDialog{max-height:min(88dvh,850px);overflow-y:auto;overscroll-behavior:contain;scroll-behavior:auto;scrollbar-gutter:stable}
+#detailsDialog #detailsBody{scroll-margin-top:0}

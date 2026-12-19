@@ -1,0 +1,12 @@
+ATUALIZACAO 101 WHISKIES
+
+Envie os 4 arquivos a seguir para a raiz do repositorio GitHub:
+- index.html (substituir)
+- ajustes-visuais.css (adicionar)
+- ajustes-visuais.js (adicionar)
+- brinde-whisky.png (adicionar)
+
+Nao e necessario editar codigo. Mantenha os arquivos app.js, style.css, catalog.js, details.js, details-data.js, sw.js, manifest.webmanifest e images/ existentes.
+
+Esta atualizacao pressupoe a versao com navegacao mobile (homeView/listView), botao Voltar e detalhes.
+Visual in this file was generated with Microsoft Copilot.
